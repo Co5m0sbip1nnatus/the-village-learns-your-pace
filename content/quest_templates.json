@@ -1,0 +1,16 @@
+{
+  "templates": [
+    {
+      "quest_id": "community_garden_preparation",
+      "title": "Preparing the Community Garden",
+      "location_id": "community_garden",
+      "shared_story_goal": "prepare the garden for a neighborhood gathering",
+      "allowed_target_skills": ["correcting_mistakes", "expressing_preference"],
+      "allowed_scene_problems": ["incorrect_supply_order", "decoration_choice"],
+      "allowed_npc_ids": ["theo", "ava", "mina"],
+      "allowed_module_ids": ["prediction_outcome"],
+      "allowed_world_trace_ids": ["corrected_supplies", "selected_decoration"],
+      "max_audience_size": 2
+    }
+  ]
+}

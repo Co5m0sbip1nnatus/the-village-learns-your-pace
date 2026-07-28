@@ -1,0 +1,76 @@
+{
+  "welcome": {
+    "title": "The Village Learns Your Pace",
+    "subtitle": "This village will learn which everyday moments matter to you. You can change your answers later.",
+    "start_custom": "Build my own profile",
+    "try_maya": "Try Maya's profile",
+    "try_daniel": "Try Daniel's profile"
+  },
+  "onboarding": {
+    "heading": "A few small questions",
+    "moment_question": "Which moment would you like to practice?",
+    "moment_options": {
+      "asking_for_help": "Asking for help",
+      "correcting_mistakes": "Correcting a mistake",
+      "expressing_preference": "Expressing a preference",
+      "joining_group": "Joining a group"
+    },
+    "context_question": "Where does this matter most?",
+    "context_options": ["Work", "School", "Everyday errands", "Friends or community"],
+    "worry_question": "What do you worry may happen?",
+    "worry_options": {
+      "seem_difficult": "I may seem difficult",
+      "sound_awkward": "I may sound awkward",
+      "make_mistake": "I may make a mistake",
+      "be_judged": "People may judge me"
+    },
+    "support_question": "What support would feel useful?",
+    "support_options": {
+      "prepared_example": "An example sentence I can use",
+      "familiar_companion": "A familiar companion nearby",
+      "extra_time": "More time to prepare",
+      "npc_initiates": "The other person starts",
+      "none": "No extra support"
+    },
+    "difficulty_question": "How difficult does this feel today?",
+    "situation_question": "If you want, describe the situation that is hard for you (optional)",
+    "situation_placeholder": "For example: speaking up in weekly lab meetings when I disagree",
+    "submit": "Meet the village"
+  },
+  "transition": {
+    "line": "The village is arranging today's task..."
+  },
+  "prediction": {
+    "heading": "Before you head to the garden",
+    "confidence_question": "How sure do you feel about that?",
+    "submit": "Head to the garden"
+  },
+  "quest": {
+    "heading": "The community garden",
+    "prepared_hint": "You have a prepared sentence ready if you want it.",
+    "continue": "Continue"
+  },
+  "reflection": {
+    "heading": "What actually happened",
+    "matched_question": "Was this close to what you expected?",
+    "relevant_question": "Did this situation feel relevant to you?",
+    "support_question": "Did the support help?",
+    "difficulty_question": "How difficult did it feel?",
+    "submit": "Rest for the night"
+  },
+  "next_day": {
+    "heading": "The next morning",
+    "trace_heading": "Something changed",
+    "memory_heading": "Someone remembered",
+    "ripple_heading": "The village kept going",
+    "follow_up_heading": "A small invitation",
+    "follow_up_note": "Only if you feel like it. Nothing happens if you pass.",
+    "postponed_line": "The garden is quiet. The order sheet is still on the board, and tomorrow is another day.",
+    "replay": "Replay this day",
+    "reset": "Start over"
+  },
+  "dev_view": {
+    "heading": "Control tower",
+    "toggle": "Developer view"
+  }
+}

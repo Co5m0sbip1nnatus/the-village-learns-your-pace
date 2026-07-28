@@ -18,11 +18,12 @@ DEFAULT_DATA_DIR = REPO_ROOT / "data"
 class Storage:
     def __init__(
         self,
-        data_dir: Path = DEFAULT_DATA_DIR,
-        content_dir: Path = DEFAULT_CONTENT_DIR,
+        data_dir: Path | None = None,
+        content_dir: Path | None = None,
     ):
-        self.data_dir = Path(data_dir)
-        self.content_dir = Path(content_dir)
+        # Defaults resolve at call time so tests can repoint the module globals.
+        self.data_dir = Path(data_dir) if data_dir is not None else DEFAULT_DATA_DIR
+        self.content_dir = Path(content_dir) if content_dir is not None else DEFAULT_CONTENT_DIR
 
     @property
     def player_state_path(self) -> Path:
@@ -81,6 +82,12 @@ class Storage:
             (self.content_dir / "demo_profiles.json").read_text(encoding="utf-8")
         )
         return [PlayerPracticeProfile.model_validate(p) for p in raw["profiles"]]
+
+    def read_audit_lines(self, limit: int = 50) -> list[str]:
+        if not self.audit_log_path.exists():
+            return []
+        lines = self.audit_log_path.read_text(encoding="utf-8").strip().splitlines()
+        return lines[-limit:]
 
     # -- reset --------------------------------------------------------------
 

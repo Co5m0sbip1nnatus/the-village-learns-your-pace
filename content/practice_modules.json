@@ -1,0 +1,56 @@
+{
+  "modules": [
+    {
+      "module_id": "prediction_outcome",
+      "title": "Prediction and Outcome",
+      "prediction_prompts": [
+        {
+          "prompt_id": "prediction_correcting_mistake",
+          "target_skill": "correcting_mistakes",
+          "question": "What do you think might happen if you point out the mistake?",
+          "options": [
+            {
+              "option_id": "they_think_i_am_difficult",
+              "text": "They may think I am being difficult."
+            },
+            {
+              "option_id": "they_get_annoyed",
+              "text": "They may get annoyed with me."
+            },
+            {
+              "option_id": "i_say_it_wrong",
+              "text": "I may fumble it and make things awkward."
+            },
+            {
+              "option_id": "it_goes_fine",
+              "text": "It may just go fine."
+            }
+          ]
+        },
+        {
+          "prompt_id": "prediction_expressing_preference",
+          "target_skill": "expressing_preference",
+          "question": "What do you think may happen if you share your preference?",
+          "options": [
+            {
+              "option_id": "choice_seems_strange",
+              "text": "The others may think my choice is strange."
+            },
+            {
+              "option_id": "someone_disagrees",
+              "text": "Someone may disagree and it gets awkward."
+            },
+            {
+              "option_id": "nobody_cares",
+              "text": "Nobody will really care what I pick."
+            },
+            {
+              "option_id": "it_goes_fine",
+              "text": "It may just go fine."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

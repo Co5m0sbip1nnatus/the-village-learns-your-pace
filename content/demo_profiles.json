@@ -20,7 +20,7 @@
         {
           "evidence_id": "maya_goal_001",
           "dimension": "primary_goal",
-          "value": "speak up when something is incorrect",
+          "value": "correcting_mistakes",
           "source": "explicit_goal",
           "confidence": "high",
           "observed_at": "2026-07-28T00:00:00Z",
@@ -58,7 +58,7 @@
         {
           "evidence_id": "daniel_goal_001",
           "dimension": "primary_goal",
-          "value": "express an opinion in a group",
+          "value": "expressing_preference",
           "source": "explicit_goal",
           "confidence": "high",
           "observed_at": "2026-07-28T00:00:00Z",

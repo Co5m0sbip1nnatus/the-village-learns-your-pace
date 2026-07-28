@@ -1,0 +1,154 @@
+{
+  "plans": {
+    "incorrect_supply_order": {
+      "scene": {
+        "plan_id": "plan_garden_incorrect_supply_order",
+        "profile_id": "PLACEHOLDER",
+        "quest_id": "community_garden_preparation",
+        "target_skill": "correcting_mistakes",
+        "scene_problem_id": "incorrect_supply_order",
+        "lead_npc_id": "theo",
+        "support": {
+          "prepared_example": true,
+          "companion_npc_id": null,
+          "npc_initiates": false,
+          "private_context": true,
+          "time_pressure": "low"
+        },
+        "practice_module_id": "prediction_outcome",
+        "prediction_prompt_id": "prediction_correcting_mistake",
+        "allowed_player_actions": [
+          "mention_quantity_error",
+          "use_prepared_sentence",
+          "postpone"
+        ],
+        "completion_condition": "player_mentions_quantity_error_or_postpones",
+        "rationale": "The scene matches the player's explicit goal of speaking up when information is incorrect and preserves the requested support configuration.",
+        "evidence_ids_used": []
+      },
+      "npc_brief": {
+        "npc_id": "theo",
+        "scene_goal": "review the supply order with the player and correct it if an error is raised",
+        "tone": "practical, calm, brief",
+        "opening_behavior": "mentions that the supply order arrived and shares the list",
+        "allowed_responses": [
+          "checks the list when the player raises a concern",
+          "confirms the error and corrects the quantity",
+          "thanks the player plainly, without overpraise",
+          "accepts postponing without pressure"
+        ],
+        "prohibited_behaviors": [
+          "mock mistakes",
+          "overpraise normal requests",
+          "act as therapist",
+          "pressure the player",
+          "mention anxiety or therapy"
+        ],
+        "end_condition": "order corrected or player postpones",
+        "memory_callback_facts": ["player_checked_supply_order"]
+      },
+      "ripple": {
+        "visible_trace": {
+          "object_id": "garden_supply_crates",
+          "allowed_state_id": "correct_quantity_delivered",
+          "grounded_event_id": "PLACEHOLDER"
+        },
+        "npc_memory": {
+          "npc_id": "theo",
+          "fact_id": "player_checked_supply_order",
+          "grounded_event_id": "PLACEHOLDER",
+          "callback_text": "Good thing you checked that order yesterday. The right supplies made setup easy."
+        },
+        "community_ripple": {
+          "actor_npc_id": "mina",
+          "action_id": "organizes_correct_supplies",
+          "grounded_event_id": "PLACEHOLDER",
+          "short_description": "Mina stacks the corrected supplies neatly beside the garden beds."
+        },
+        "gentle_follow_up": {
+          "event_id": "help_label_supply_shelves",
+          "title": "Help label the supply shelves",
+          "optional": true,
+          "source_event_id": "PLACEHOLDER",
+          "target_skill": "asking_for_help"
+        },
+        "reflection_line": "The village remembered what you contributed."
+      }
+    },
+    "decoration_choice": {
+      "scene": {
+        "plan_id": "plan_garden_decoration_choice",
+        "profile_id": "PLACEHOLDER",
+        "quest_id": "community_garden_preparation",
+        "target_skill": "expressing_preference",
+        "scene_problem_id": "decoration_choice",
+        "lead_npc_id": "ava",
+        "support": {
+          "prepared_example": false,
+          "companion_npc_id": "ava",
+          "npc_initiates": true,
+          "private_context": false,
+          "time_pressure": "low"
+        },
+        "practice_module_id": "prediction_outcome",
+        "prediction_prompt_id": "prediction_expressing_preference",
+        "allowed_player_actions": [
+          "select_decoration",
+          "explain_choice",
+          "postpone"
+        ],
+        "completion_condition": "player_selects_decoration_or_postpones",
+        "rationale": "The scene matches the player's explicit goal of expressing an opinion in a group and keeps the requested familiar companion present and initiating.",
+        "evidence_ids_used": []
+      },
+      "npc_brief": {
+        "npc_id": "ava",
+        "scene_goal": "open the decoration discussion and let the player choose",
+        "tone": "warm, grounded, not overly cheerful",
+        "opening_behavior": "shows the three decoration plans and asks which one the player likes",
+        "allowed_responses": [
+          "describes the options neutrally",
+          "responds to the player's pick with practical follow-through",
+          "discusses logistics without judging the choice",
+          "accepts postponing without pressure"
+        ],
+        "prohibited_behaviors": [
+          "choose on behalf of the player",
+          "pressure the player",
+          "interpret symptoms",
+          "treat any option as the correct answer",
+          "mention anxiety or therapy"
+        ],
+        "end_condition": "decoration selected or player postpones",
+        "memory_callback_facts": ["player_shared_decoration_preference"]
+      },
+      "ripple": {
+        "visible_trace": {
+          "object_id": "garden_centerpiece",
+          "allowed_state_id": "selected_style_installed",
+          "grounded_event_id": "PLACEHOLDER"
+        },
+        "npc_memory": {
+          "npc_id": "ava",
+          "fact_id": "player_shared_decoration_preference",
+          "grounded_event_id": "PLACEHOLDER",
+          "callback_text": "I keep looking at the centerpiece you picked. It suits the garden."
+        },
+        "community_ripple": {
+          "actor_npc_id": "theo",
+          "action_id": "builds_matching_frame",
+          "grounded_event_id": "PLACEHOLDER",
+          "short_description": "Theo builds a small wooden frame to match the new centerpiece."
+        },
+        "gentle_follow_up": {
+          "event_id": "choose_welcome_sign_text",
+          "title": "Choose the welcome sign text",
+          "optional": true,
+          "source_event_id": "PLACEHOLDER",
+          "target_skill": "expressing_preference"
+        },
+        "reflection_line": "The village remembered what you contributed."
+      }
+    }
+  }
+}

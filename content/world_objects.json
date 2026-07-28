@@ -1,0 +1,30 @@
+{
+  "objects": {
+    "garden_supply_crates": {
+      "allowed_states": ["incorrect_order_pending", "correct_quantity_delivered"]
+    },
+    "garden_centerpiece": {
+      "allowed_states": ["undecorated", "selected_style_installed"]
+    },
+    "garden_bulletin_board": {
+      "allowed_states": ["original_order_posted", "revised_order_posted"]
+    }
+  },
+  "action_ids": {
+    "player": [
+      "mention_quantity_error",
+      "use_prepared_sentence",
+      "select_decoration",
+      "explain_choice",
+      "postpone"
+    ],
+    "npc": [
+      "organizes_correct_supplies",
+      "builds_matching_frame"
+    ]
+  },
+  "follow_up_ids": [
+    "help_label_supply_shelves",
+    "choose_welcome_sign_text"
+  ]
+}

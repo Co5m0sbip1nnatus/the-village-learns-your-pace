@@ -1,0 +1,78 @@
+{
+  "scenes": {
+    "incorrect_supply_order": {
+      "npc_id": "theo",
+      "opening_lines": [
+        "Morning. The supply order for the gathering just came in.",
+        "Here is the list, if you want a look. Twelve crates of cups. Feels like a lot, but that is what the sheet says."
+      ],
+      "choices": [
+        {
+          "choice_id": "mention_error",
+          "text": "Actually, I think the quantity is off. The event sheet says twenty, not twelve.",
+          "action_id": "mention_quantity_error",
+          "requires_support": null,
+          "npc_reply": "Let me check. You are right, the event sheet says twenty. I will fix the order before pickup.",
+          "outcome_summary": "Theo checked the list and changed the quantity. The conversation ended normally."
+        },
+        {
+          "choice_id": "use_prepared",
+          "text": "I noticed the cup quantity looks different from the event sheet. Could we double-check it?",
+          "action_id": "use_prepared_sentence",
+          "requires_support": "prepared_example",
+          "npc_reply": "Good catch. The sheet does say twenty. I will correct it before pickup.",
+          "outcome_summary": "Theo checked the list and changed the quantity. The conversation ended normally."
+        },
+        {
+          "choice_id": "postpone",
+          "text": "Maybe later. I want to look around the garden first.",
+          "action_id": "postpone",
+          "requires_support": null,
+          "npc_reply": "No rush. The order does not go out until tomorrow.",
+          "outcome_summary": "You decided to come back to it later. Theo kept sorting crates, and nothing changed between you."
+        }
+      ]
+    },
+    "decoration_choice": {
+      "npc_id": "ava",
+      "opening_lines": [
+        "Oh good, you are here. We have three decoration plans for the centerpiece and I honestly like parts of all of them.",
+        "Paper lanterns, wildflower bundles, or the painted ribbon poles. Which one feels right to you?"
+      ],
+      "choices": [
+        {
+          "choice_id": "pick_lanterns",
+          "text": "I like the paper lanterns. They would look warm in the evening.",
+          "action_id": "select_decoration",
+          "requires_support": null,
+          "npc_reply": "Lanterns it is. We would need to string a line between the posts. Theo has wire for that.",
+          "outcome_summary": "Ava noted your pick and moved straight to logistics. Nobody treated any option as the wrong answer."
+        },
+        {
+          "choice_id": "pick_wildflowers",
+          "text": "The wildflower bundles. They fit a garden better than anything else.",
+          "action_id": "select_decoration",
+          "requires_support": null,
+          "npc_reply": "That was my quiet favorite too. We can cut them fresh the morning of the gathering.",
+          "outcome_summary": "Ava noted your pick and moved straight to logistics. Nobody treated any option as the wrong answer."
+        },
+        {
+          "choice_id": "pick_ribbons",
+          "text": "The painted ribbon poles. They would stand out from the street.",
+          "action_id": "select_decoration",
+          "requires_support": null,
+          "npc_reply": "Bold choice. The poles are already in the shed, so setup would be quick.",
+          "outcome_summary": "Ava noted your pick and moved straight to logistics. Nobody treated any option as the wrong answer."
+        },
+        {
+          "choice_id": "postpone",
+          "text": "Could I think about it a little longer?",
+          "action_id": "postpone",
+          "requires_support": null,
+          "npc_reply": "Of course. The plans will be on the table whenever you are ready.",
+          "outcome_summary": "You asked for more time. Ava left the plans on the table, and the afternoon went on."
+        }
+      ]
+    }
+  }
+}
