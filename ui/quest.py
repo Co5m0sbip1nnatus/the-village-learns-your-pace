@@ -16,6 +16,8 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
     assert state.active_plan is not None
     plan = state.active_plan
     st.header(copy["quest"]["heading"])
+    if plan.scene_framing:
+        st.caption(plan.scene_framing)
 
     script = graph.scene_script(storage, plan)
     npc = load_npc_profiles(storage.content_dir)[script["npc_id"]]

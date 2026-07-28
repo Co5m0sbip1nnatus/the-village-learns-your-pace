@@ -101,7 +101,14 @@ def validate_scene_plan(
             if evidence_id not in known:
                 raise UngroundedReference(f"unknown evidence: {evidence_id}")
 
-    _safety_sweep([plan.rationale, plan.completion_condition])
+    _safety_sweep(
+        [
+            plan.rationale,
+            plan.completion_condition,
+            plan.scene_framing,
+            plan.reflection_framing,
+        ]
+    )
 
 
 def validate_npc_brief(

@@ -8,7 +8,14 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from core.enums import Confidence, Difficulty, EvidenceSource, PracticeModuleId, TargetSkill
+from core.enums import (
+    Confidence,
+    CounterpartType,
+    Difficulty,
+    EvidenceSource,
+    PracticeModuleId,
+    TargetSkill,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -46,6 +53,9 @@ class PlayerPracticeProfile(BaseModel):
     # during onboarding. Passed to LLM calls as delimited data only. Never
     # parsed for clinical meaning, never exposed to NPC dialogue (spec 18.3).
     situation_text: str | None = Field(default=None, max_length=300)
+    # Who the player usually faces in the difficult moment. Configuration input
+    # for NPC dynamics, never NPC knowledge (spec 18.3).
+    counterpart_type: CounterpartType | None = None
     evidence: list[EvidenceItem] = []
     revision: int = 1
 
@@ -89,6 +99,10 @@ class ScenePlan(BaseModel):
     completion_condition: str
     rationale: str = Field(max_length=500)
     evidence_ids_used: list[str]
+    # System-voice framing lines (TECH_DESIGN 2.1). Rendered as narration,
+    # never spoken by an NPC (spec 18.3).
+    scene_framing: str = Field(default="", max_length=240)
+    reflection_framing: str = Field(default="", max_length=240)
 
 
 class NPCBrief(BaseModel):

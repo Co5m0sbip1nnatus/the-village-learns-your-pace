@@ -15,6 +15,7 @@
         "extra_time": false
       },
       "self_reported_difficulty": "high",
+      "counterpart_type": "authority_figure",
       "situation_text": null,
       "evidence": [
         {
@@ -53,6 +54,7 @@
         "extra_time": false
       },
       "self_reported_difficulty": "medium",
+      "counterpart_type": "group",
       "situation_text": null,
       "evidence": [
         {

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 from pydantic import BaseModel, Field
 
-from core.enums import Confidence, Difficulty, EvidenceSource, TargetSkill
+from core.enums import Confidence, CounterpartType, Difficulty, EvidenceSource, TargetSkill
 from core.schemas import (
     EvidenceItem,
     PlayerPracticeProfile,
@@ -30,6 +30,7 @@ class OnboardingAnswers(BaseModel):
     moment: TargetSkill
     context: str
     worry: str
+    counterpart: CounterpartType | None = None
     supports: list[str] = []
     difficulty: Difficulty
     situation_text: str | None = Field(default=None, max_length=300)
@@ -79,6 +80,15 @@ def build_profile(answers: OnboardingAnswers) -> PlayerPracticeProfile:
             "Difficulty reported during onboarding.",
         ),
     ]
+    if answers.counterpart is not None:
+        evidence.append(
+            make_evidence(
+                "counterpart",
+                answers.counterpart.value,
+                EvidenceSource.SELF_REPORT,
+                "Counterpart type selected during onboarding.",
+            )
+        )
     for support in answers.supports:
         evidence.append(
             make_evidence(
@@ -98,6 +108,7 @@ def build_profile(answers: OnboardingAnswers) -> PlayerPracticeProfile:
         support_preferences=supports,
         self_reported_difficulty=answers.difficulty,
         situation_text=answers.situation_text,
+        counterpart_type=answers.counterpart,
         evidence=evidence,
         revision=1,
     )

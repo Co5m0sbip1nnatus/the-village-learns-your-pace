@@ -17,6 +17,13 @@
     },
     "context_question": "Where does this matter most?",
     "context_options": ["Work", "School", "Everyday errands", "Friends or community"],
+    "counterpart_question": "Who do you usually face in that moment?",
+    "counterpart_options": {
+      "authority_figure": "Someone with authority over me (a boss, a professor)",
+      "close_peer": "Someone close to me (a friend, a teammate)",
+      "unfamiliar_person": "Someone I barely know",
+      "group": "A group of people at once"
+    },
     "worry_question": "What do you worry may happen?",
     "worry_options": {
       "seem_difficult": "I may seem difficult",

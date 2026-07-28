@@ -35,3 +35,12 @@ class PracticeModuleId(StrEnum):
     SUPPORT_LADDER = "support_ladder"
     ATTENTION_SHIFT = "attention_shift"
     ALTERNATIVE_INTERPRETATION = "alternative_interpretation"
+
+
+class CounterpartType(StrEnum):
+    """Who the player usually faces in the difficult moment (onboarding choice)."""
+
+    AUTHORITY_FIGURE = "authority_figure"
+    CLOSE_PEER = "close_peer"
+    UNFAMILIAR_PERSON = "unfamiliar_person"
+    GROUP = "group"

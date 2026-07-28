@@ -2,7 +2,7 @@ import streamlit as st
 
 from control_tower import graph
 from control_tower.profile_builder import OnboardingAnswers, build_profile
-from core.enums import Difficulty, TargetSkill
+from core.enums import CounterpartType, Difficulty, TargetSkill
 from core.schemas import PlayerState
 from core.storage import Storage
 
@@ -12,6 +12,7 @@ def _submit(storage: Storage) -> None:
         moment=TargetSkill(st.session_state["ob_moment"]),
         context=st.session_state["ob_context"],
         worry=st.session_state["ob_worry"],
+        counterpart=CounterpartType(st.session_state["ob_counterpart"]),
         supports=st.session_state["ob_supports"],
         difficulty=Difficulty(st.session_state["ob_difficulty"]),
         situation_text=st.session_state["ob_situation"].strip() or None,
@@ -32,6 +33,13 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
             key="ob_moment",
         )
         st.radio(c["context_question"], options=c["context_options"], key="ob_context")
+        counterpart_labels = c["counterpart_options"]
+        st.radio(
+            c["counterpart_question"],
+            options=list(counterpart_labels),
+            format_func=lambda k: counterpart_labels[k],
+            key="ob_counterpart",
+        )
         worry_labels = c["worry_options"]
         st.radio(
             c["worry_question"],

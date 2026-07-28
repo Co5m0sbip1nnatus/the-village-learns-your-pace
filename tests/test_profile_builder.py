@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from core.enums import Confidence, Difficulty, EvidenceSource, TargetSkill
+from core.enums import Confidence, CounterpartType, Difficulty, EvidenceSource, TargetSkill
 from core.schemas import ReflectionAnswers
 from control_tower.profile_builder import OnboardingAnswers, apply_reflection, build_profile
 
@@ -12,6 +12,7 @@ def _answers(**overrides) -> OnboardingAnswers:
         moment=TargetSkill.CORRECTING_MISTAKES,
         context="Work",
         worry="seem_difficult",
+        counterpart=CounterpartType.AUTHORITY_FIGURE,
         supports=["prepared_example"],
         difficulty=Difficulty.HIGH,
         situation_text="pointing out billing errors to my manager",
@@ -74,6 +75,7 @@ def test_apply_reflection_updates_only_allowed_fields():
         "common_pattern",
         "support_preferences",
         "situation_text",
+        "counterpart_type",
     ):
         assert getattr(after, field) == getattr(before, field)
 
@@ -102,3 +104,9 @@ def test_apply_reflection_skips_unanswered_questions():
     assert after.self_reported_difficulty is before.self_reported_difficulty
     assert len(after.evidence) == len(before.evidence)
     assert after.revision == before.revision + 1
+
+
+def test_build_profile_maps_counterpart():
+    profile = build_profile(_answers())
+    assert profile.counterpart_type is CounterpartType.AUTHORITY_FIGURE
+    assert "counterpart" in {e.dimension for e in profile.evidence}

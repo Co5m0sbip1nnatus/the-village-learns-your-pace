@@ -147,3 +147,9 @@ def test_selection_candidates_are_persisted(storage):
     top = loaded.selection_candidates[0]
     assert top.scene_problem_id == "incorrect_supply_order"
     assert top.breakdown["matches_explicit_goal"] == 5
+
+
+def test_framing_lines_load_from_fixtures(storage):
+    state, _, _ = _run_scene(storage, "maya_new_employee", "mention_error")
+    assert state.active_plan.scene_framing
+    assert "Theo" in state.active_plan.reflection_framing

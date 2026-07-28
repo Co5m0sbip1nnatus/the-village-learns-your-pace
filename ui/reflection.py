@@ -48,6 +48,8 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
         with st.chat_message("assistant"):
             st.markdown(npc_reply)
     st.write(_outcome_text(state))
+    if state.active_plan is not None and state.active_plan.reflection_framing:
+        st.caption(state.active_plan.reflection_framing)
 
     plan = state.active_plan
     supported = plan is not None and (

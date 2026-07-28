@@ -24,7 +24,11 @@
         ],
         "completion_condition": "player_mentions_quantity_error_or_postpones",
         "rationale": "The scene matches the player's explicit goal of speaking up when information is incorrect and preserves the requested support configuration.",
-        "evidence_ids_used": []
+        "evidence_ids_used": [],
+        "scene_framing": "A familiar kind of moment: a group is waiting, and your preference is the missing piece.",
+        "reflection_framing": "Set the outcome you feared next to how Ava and the others actually responded.",
+        "scene_framing": "A familiar kind of moment: something written down does not match what you know to be right.",
+        "reflection_framing": "Set the outcome you feared next to what Theo actually did."
       },
       "npc_brief": {
         "npc_id": "theo",
