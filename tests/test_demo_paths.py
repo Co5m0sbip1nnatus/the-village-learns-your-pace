@@ -138,3 +138,12 @@ def test_reset_restores_canonical_initial_state(storage):
     assert storage.load_world_state() == storage.initial_world_state()
     assert storage.load_player_state() == PlayerState()
     assert not storage.audit_log_path.exists()
+
+
+def test_selection_candidates_are_persisted(storage):
+    _run_scene(storage, "maya_new_employee", "mention_error")
+    loaded = storage.load_player_state()
+    assert len(loaded.selection_candidates) == 2
+    top = loaded.selection_candidates[0]
+    assert top.scene_problem_id == "incorrect_supply_order"
+    assert top.breakdown["matches_explicit_goal"] == 5

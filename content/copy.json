@@ -71,6 +71,12 @@
   },
   "dev_view": {
     "heading": "Control tower",
-    "toggle": "Developer view"
+    "toggle": "Developer view",
+    "not_inferred": [
+      "No diagnosis was made.",
+      "No severity or readiness was estimated.",
+      "No durable trait was updated from a single gameplay choice.",
+      "The free-text situation is stored as data only, never interpreted clinically."
+    ]
   }
 }

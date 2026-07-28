@@ -26,12 +26,14 @@ from core.schemas import (
     ReflectionAnswers,
     ScenePlan,
     SceneTranscript,
+    SelectionCandidate,
     WorldRipplePlan,
     WorldState,
 )
 from core.storage import Storage
+from core.validators import validate_npc_brief, validate_scene_plan, validate_world_ripple
 from core.world_reducer import apply_world_ripple
-from control_tower.module_selector import ScoredCandidate, select_candidates
+from control_tower.module_selector import select_candidates
 from control_tower.profile_builder import apply_reflection, make_evidence
 
 QUEST_ID = "community_garden_preparation"
@@ -68,7 +70,7 @@ def _resolve_fixture_plan(
     return plan, brief
 
 
-def start_run(storage: Storage, profile: PlayerPracticeProfile) -> tuple[PlayerState, list[ScoredCandidate]]:
+def start_run(storage: Storage, profile: PlayerPracticeProfile) -> tuple[PlayerState, list[SelectionCandidate]]:
     """Select and plan the scene for a profile, persist, and return state."""
     template = load_quest_templates(storage.content_dir)[QUEST_ID]
     state = storage.load_player_state()
@@ -86,6 +88,12 @@ def start_run(storage: Storage, profile: PlayerPracticeProfile) -> tuple[PlayerS
     plan, brief = _resolve_fixture_plan(storage, profile, top.scene_problem_id)
     _audit(storage, "fallback", "ok", "deterministic fixture plan resolved", plan.plan_id)
 
+    registry = load_registry(storage.content_dir)
+    validate_scene_plan(plan, template, registry, profile)
+    validate_npc_brief(brief, plan, registry)
+    _audit(storage, "validation", "ok", "scene plan and npc brief passed the gate", plan.plan_id)
+
+    state.selection_candidates = candidates
     state.profile = profile
     state.session.active_profile_id = profile.profile_id
     state.session.active_plan_id = plan.plan_id
@@ -250,6 +258,8 @@ def advance_day(storage: Storage, state: PlayerState, event: PlayerEvent) -> Wor
     assert state.active_plan is not None
     registry = load_registry(storage.content_dir)
     ripple = resolve_ripple(storage, state.active_plan, event)
+    validate_world_ripple(ripple, event, registry)
+    _audit(storage, "validation", "ok", "world ripple passed the gate", state.active_plan.plan_id)
     new_world = apply_world_ripple(world, ripple, event, registry)
     storage.save_world_state(new_world)
     _audit(storage, "reducer", "ok", f"ripple applied for {event.event_id}", state.active_plan.plan_id)

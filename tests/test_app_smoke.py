@@ -48,6 +48,11 @@ def test_maya_demo_path_reaches_next_day(app):
     assert any("changed" in h for h in headers)
     assert any("remembered" in h for h in headers)
 
+    # Developer view renders with selection scores.
+    at.toggle[0].set_value(True)
+    at.run()
+    assert not at.exception
+
 
 def test_reset_returns_to_welcome(app):
     at = app.run()

@@ -4,10 +4,13 @@ For the fixture profiles, scoring alone selects the intended scene. The scored
 candidates and their breakdowns are kept for the developer view.
 """
 
-from pydantic import BaseModel
-
 from core.enums import EvidenceSource, PracticeModuleId, TargetSkill
-from core.schemas import PlayerEvent, PlayerPracticeProfile, QuestTemplate
+from core.schemas import (
+    PlayerEvent,
+    PlayerPracticeProfile,
+    QuestTemplate,
+    SelectionCandidate,
+)
 
 SCENE_PROBLEM_SKILL: dict[str, TargetSkill] = {
     "incorrect_supply_order": TargetSkill.CORRECTING_MISTAKES,
@@ -29,19 +32,11 @@ ACTION_SCENE_HINT: dict[str, str] = {
 }
 
 
-class ScoredCandidate(BaseModel):
-    scene_problem_id: str
-    target_skill: TargetSkill
-    module_id: PracticeModuleId
-    score: int
-    breakdown: dict[str, int]
-
-
 def select_candidates(
     template: QuestTemplate,
     profile: PlayerPracticeProfile,
     recent_events: list[PlayerEvent] | None = None,
-) -> list[ScoredCandidate]:
+) -> list[SelectionCandidate]:
     """Return eligible candidates sorted by score, best first."""
     if PracticeModuleId.PREDICTION_OUTCOME not in template.allowed_module_ids:
         return []
@@ -83,7 +78,7 @@ def select_candidates(
             breakdown["single_gameplay_hint"] = 1
 
         candidates.append(
-            ScoredCandidate(
+            SelectionCandidate(
                 scene_problem_id=problem_id,
                 target_skill=skill,
                 module_id=PracticeModuleId.PREDICTION_OUTCOME,

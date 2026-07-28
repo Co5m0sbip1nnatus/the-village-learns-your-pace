@@ -282,6 +282,17 @@ class AllowedContentRegistry(BaseModel):
     prediction_prompt_ids: set[str]
 
 
+class SelectionCandidate(BaseModel):
+    """One scored scene candidate from the module selector, kept for the
+    developer view (spec section 21)."""
+
+    scene_problem_id: str
+    target_skill: TargetSkill
+    module_id: PracticeModuleId
+    score: int
+    breakdown: dict[str, int]
+
+
 class AuditRecord(BaseModel):
     """One line in data/audit_log.jsonl."""
 
@@ -302,5 +313,6 @@ class PlayerState(BaseModel):
     reflections: list[ReflectionAnswers] = []
     events: list[PlayerEvent] = []
     transcripts: list[SceneTranscript] = []
+    selection_candidates: list[SelectionCandidate] = []
     active_plan: ScenePlan | None = None
     active_npc_brief: NPCBrief | None = None
