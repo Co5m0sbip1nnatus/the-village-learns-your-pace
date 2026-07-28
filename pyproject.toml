@@ -1,0 +1,21 @@
+[project]
+name = "small-moments-jam"
+version = "0.1.0"
+description = "Small Moments: The Village Learns Your Pace. A 7-day jam vertical slice."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "streamlit>=1.36",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

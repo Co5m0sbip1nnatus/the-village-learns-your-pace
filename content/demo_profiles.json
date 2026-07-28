@@ -1,0 +1,80 @@
+{
+  "profiles": [
+    {
+      "profile_id": "maya_new_employee",
+      "display_name": "Maya",
+      "life_context": "new job",
+      "primary_goal": "speak up when something is incorrect",
+      "target_skill": "correcting_mistakes",
+      "feared_outcome": "others will think I am difficult",
+      "common_pattern": "excessive_apology",
+      "support_preferences": {
+        "prepared_example": true,
+        "familiar_companion": false,
+        "npc_initiates": false,
+        "extra_time": false
+      },
+      "self_reported_difficulty": "high",
+      "situation_text": null,
+      "evidence": [
+        {
+          "evidence_id": "maya_goal_001",
+          "dimension": "primary_goal",
+          "value": "speak up when something is incorrect",
+          "source": "explicit_goal",
+          "confidence": "high",
+          "observed_at": "2026-07-28T00:00:00Z",
+          "description": "Selected as the practice goal during onboarding."
+        },
+        {
+          "evidence_id": "maya_support_001",
+          "dimension": "support_preference",
+          "value": "prepared_example",
+          "source": "self_report",
+          "confidence": "high",
+          "observed_at": "2026-07-28T00:00:00Z",
+          "description": "Requested a prepared example sentence during onboarding."
+        }
+      ],
+      "revision": 1
+    },
+    {
+      "profile_id": "daniel_grad_student",
+      "display_name": "Daniel",
+      "life_context": "graduate school",
+      "primary_goal": "express an opinion in a group",
+      "target_skill": "expressing_preference",
+      "feared_outcome": "my idea will sound awkward or wrong",
+      "common_pattern": "deferring_to_others",
+      "support_preferences": {
+        "prepared_example": false,
+        "familiar_companion": true,
+        "npc_initiates": true,
+        "extra_time": false
+      },
+      "self_reported_difficulty": "medium",
+      "situation_text": null,
+      "evidence": [
+        {
+          "evidence_id": "daniel_goal_001",
+          "dimension": "primary_goal",
+          "value": "express an opinion in a group",
+          "source": "explicit_goal",
+          "confidence": "high",
+          "observed_at": "2026-07-28T00:00:00Z",
+          "description": "Selected as the practice goal during onboarding."
+        },
+        {
+          "evidence_id": "daniel_support_001",
+          "dimension": "support_preference",
+          "value": "familiar_companion",
+          "source": "self_report",
+          "confidence": "high",
+          "observed_at": "2026-07-28T00:00:00Z",
+          "description": "Asked for a familiar companion to be present during onboarding."
+        }
+      ],
+      "revision": 1
+    }
+  ]
+}

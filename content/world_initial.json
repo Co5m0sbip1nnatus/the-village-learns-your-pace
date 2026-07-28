@@ -1,0 +1,23 @@
+{
+  "day": 1,
+  "objects": {
+    "garden_supply_crates": {
+      "object_id": "garden_supply_crates",
+      "state_id": "incorrect_order_pending",
+      "visible": true
+    },
+    "garden_centerpiece": {
+      "object_id": "garden_centerpiece",
+      "state_id": "undecorated",
+      "visible": true
+    },
+    "garden_bulletin_board": {
+      "object_id": "garden_bulletin_board",
+      "state_id": "original_order_posted",
+      "visible": true
+    }
+  },
+  "npc_memories": [],
+  "follow_up_events": [],
+  "applied_event_ids": []
+}
