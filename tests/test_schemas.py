@@ -139,3 +139,15 @@ def test_audit_log_appends_one_line_per_record(storage):
         )
     lines = storage.audit_log_path.read_text(encoding="utf-8").strip().splitlines()
     assert len(lines) == 2
+
+
+def test_content_json_has_no_duplicate_keys(storage):
+    import json
+
+    def no_dupes(pairs):
+        keys = [k for k, _ in pairs]
+        assert len(keys) == len(set(keys)), f"duplicate keys: {sorted(keys)}"
+        return dict(pairs)
+
+    for path in storage.content_dir.glob("*.json"):
+        json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_dupes)

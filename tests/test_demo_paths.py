@@ -153,3 +153,9 @@ def test_framing_lines_load_from_fixtures(storage):
     state, _, _ = _run_scene(storage, "maya_new_employee", "mention_error")
     assert state.active_plan.scene_framing
     assert "Theo" in state.active_plan.reflection_framing
+
+
+def test_daniel_framing_lines_load_from_fixtures(storage):
+    state, _, _ = _run_scene(storage, "daniel_grad_student", "pick_lanterns")
+    assert state.active_plan.scene_framing
+    assert "Ava" in state.active_plan.reflection_framing
