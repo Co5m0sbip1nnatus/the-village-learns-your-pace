@@ -1,7 +1,7 @@
 {
   "welcome": {
     "title": "The Village Learns Your Pace",
-    "subtitle": "This village will learn which everyday moments matter to you. You can change your answers later.",
+    "subtitle": "This village will learn which everyday moments matter to you. Nothing here is a test, and you can change your answers later.",
     "start_custom": "Build my own profile",
     "try_maya": "Try Maya's profile",
     "try_daniel": "Try Daniel's profile"
@@ -53,13 +53,13 @@
     "line": "The village is arranging today's task..."
   },
   "prediction": {
-    "heading": "Before you head to the garden",
+    "heading": "Before you walk over",
     "confidence_question": "How sure do you feel about that?",
     "submit": "Head to the garden"
   },
   "quest": {
     "heading": "The community garden",
-    "prepared_hint": "You have a prepared sentence ready if you want it.",
+    "prepared_hint": "You have a sentence ready if you want it. One of the options below uses it.",
     "continue": "Continue",
     "crisis_line": "This prototype cannot provide emergency or clinical support. Let's pause the scene here. It is completely fine to step away.",
     "input_placeholder": "Say something to {npc}..."
@@ -78,7 +78,7 @@
     "memory_heading": "Someone remembered",
     "ripple_heading": "The village kept going",
     "follow_up_heading": "A small invitation",
-    "follow_up_note": "Only if you feel like it. Nothing happens if you pass.",
+    "follow_up_note": "Only if you feel like it. Nothing changes if you pass.",
     "postponed_line": "The garden is quiet. The order sheet is still on the board, and tomorrow is another day.",
     "replay": "Replay this day",
     "reset": "Start over"

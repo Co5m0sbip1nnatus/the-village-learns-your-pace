@@ -17,7 +17,8 @@ def _submit(storage: Storage) -> None:
         difficulty=Difficulty(st.session_state["ob_difficulty"]),
         situation_text=st.session_state["ob_situation"].strip() or None,
     )
-    graph.start_run(storage, build_profile(answers))
+    with st.spinner("The village is arranging today's task..."):
+        graph.start_run(storage, build_profile(answers))
 
 
 def render(storage: Storage, state: PlayerState, copy: dict) -> None:

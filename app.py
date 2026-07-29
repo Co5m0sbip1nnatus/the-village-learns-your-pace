@@ -4,7 +4,16 @@ import streamlit as st
 
 from core.registry import load_copy
 from core.storage import Storage
-from ui import developer_view, next_day, onboarding, prediction, quest, reflection, welcome
+from ui import (
+    developer_view,
+    next_day,
+    onboarding,
+    prediction,
+    quest,
+    reflection,
+    theme,
+    welcome,
+)
 
 st.set_page_config(
     page_title="The Village Learns Your Pace",
@@ -29,6 +38,7 @@ def main() -> None:
     copy = load_copy(storage.content_dir)
 
     screen = state.session.current_screen
+    theme.apply(day=state.session.current_day if screen != "welcome" else None)
     SCREENS.get(screen, welcome.render)(storage, state, copy)
     developer_view.render(storage, state, copy)
 

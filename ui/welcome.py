@@ -9,7 +9,8 @@ def _start_demo(storage: Storage, profile_id: str) -> None:
     profile = next(
         p for p in storage.load_demo_profiles() if p.profile_id == profile_id
     )
-    graph.start_run(storage, profile)
+    with st.spinner("The village is arranging today's task..."):
+        graph.start_run(storage, profile)
 
 
 def _go_onboarding(storage: Storage, state: PlayerState) -> None:

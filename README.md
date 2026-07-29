@@ -36,3 +36,13 @@ uv run streamlit run app.py
 
 Live LLM mode is off by default. To enable it, copy `.env.example` to `.env`,
 set `ANTHROPIC_API_KEY`, and set `JAM_LIVE_LLM=1` and `JAM_LLM_PROVIDER=anthropic`.
+
+Both modes play the same flow:
+
+- **Live**: the control tower writes the scene framing, prediction options, and
+  NPC brief for the player's own situation, and NPCs reply in real time under a
+  per-turn validation gate.
+- **Scripted** (no key, no network, or the toggle off): the same flow runs on
+  authored fallbacks. The full demo completes offline.
+
+For the presentation walkthrough and recovery moves, see `docs/DEMO_SCRIPT.md`.

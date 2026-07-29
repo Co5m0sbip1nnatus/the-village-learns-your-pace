@@ -6,6 +6,7 @@ import streamlit as st
 from control_tower import graph
 from core.enums import Difficulty
 from core.schemas import PlayerState, ReflectionAnswers
+from core.registry import load_prediction_prompt
 from core.storage import Storage
 
 _YES_NO = {"yes": "Yes", "somewhat": "Somewhat", "no": "No"}
@@ -18,6 +19,21 @@ def _outcome_text(state: PlayerState) -> str:
     # Fallback after a page refresh: the last NPC line of the transcript.
     if state.transcripts and state.transcripts[-1].turns:
         return state.transcripts[-1].turns[-1].text
+    return ""
+
+
+def _expected_text(storage: Storage, state: PlayerState) -> str:
+    """The prediction the player made, echoed back for the comparison."""
+    if not state.predictions or state.active_plan is None:
+        return ""
+    chosen = state.predictions[-1].selected_outcome_id
+    for option in state.active_prediction_options:
+        if option.option_id == chosen:
+            return option.text
+    prompt = load_prediction_prompt(storage.content_dir, state.active_plan.prediction_prompt_id)
+    for option in prompt["options"]:
+        if option["option_id"] == chosen:
+            return option["text"]
     return ""
 
 
@@ -48,6 +64,12 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
         with st.chat_message("assistant"):
             st.markdown(npc_reply)
     st.write(_outcome_text(state))
+
+    expected = _expected_text(storage, state)
+    if expected:
+        left, right = st.columns(2)
+        left.markdown(f"**What you expected**\n\n{expected}")
+        right.markdown(f"**What you saw**\n\n{_outcome_text(state)}")
     if state.active_plan is not None and state.active_plan.reflection_framing:
         st.caption(state.active_plan.reflection_framing)
 

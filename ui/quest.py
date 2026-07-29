@@ -4,6 +4,7 @@ from control_tower import graph
 from core.registry import load_npc_profiles
 from core.schemas import PlayerState
 from core.storage import Storage
+from ui import garden
 
 
 def _choose_scripted(storage: Storage, state: PlayerState, choice: dict) -> None:
@@ -75,7 +76,8 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
                 key="live_input",
             )
             if text:
-                graph.player_utterance(storage, state, text)
+                with st.spinner(f"{npc['display_name']} is thinking..."):
+                    graph.player_utterance(storage, state, text)
                 st.rerun()
         return
 

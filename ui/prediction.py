@@ -5,6 +5,7 @@ from core.enums import Confidence
 from core.registry import load_prediction_prompt
 from core.schemas import PlayerState
 from core.storage import Storage
+from ui import garden
 
 
 def _submit(storage: Storage, state: PlayerState) -> None:
@@ -18,8 +19,10 @@ def _submit(storage: Storage, state: PlayerState) -> None:
 
 def render(storage: Storage, state: PlayerState, copy: dict) -> None:
     assert state.active_plan is not None
-    st.caption(copy["transition"]["line"])
     st.header(copy["prediction"]["heading"])
+    garden.render(storage.load_world_state(), title="The garden as you find it")
+    if state.active_plan.scene_framing:
+        st.caption(state.active_plan.scene_framing)
 
     prompt = load_prediction_prompt(storage.content_dir, state.active_plan.prediction_prompt_id)
     if state.active_prediction_options:

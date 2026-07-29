@@ -3,6 +3,7 @@ import streamlit as st
 from control_tower import graph
 from core.schemas import PlayerState
 from core.storage import Storage
+from ui import garden
 
 STATE_TEXT = {
     "correct_quantity_delivered": "The correct supply crates arrived and are stacked by the garden beds. The revised order sheet hangs on the board.",
@@ -43,6 +44,11 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
         st.subheader(c["trace_heading"])
         changed = world.objects[ripple.visible_trace.object_id]
         st.write(STATE_TEXT.get(changed.state_id, changed.state_id))
+        garden.render(
+            world,
+            title="The garden this morning",
+            before=storage.initial_world_state(),
+        )
 
         st.subheader(c["memory_heading"])
         if world.npc_memories:
