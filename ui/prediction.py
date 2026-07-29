@@ -22,7 +22,10 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
     st.header(copy["prediction"]["heading"])
 
     prompt = load_prediction_prompt(storage.content_dir, state.active_plan.prediction_prompt_id)
-    option_text = {o["option_id"]: o["text"] for o in prompt["options"]}
+    if state.active_prediction_options:
+        option_text = {o.option_id: o.text for o in state.active_prediction_options}
+    else:
+        option_text = {o["option_id"]: o["text"] for o in prompt["options"]}
 
     with st.form("prediction"):
         st.radio(

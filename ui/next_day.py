@@ -32,7 +32,7 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
         st.write(c["postponed_line"])
     else:
         assert state.active_plan is not None
-        ripple = graph.resolve_ripple(storage, state.active_plan, last_event)
+        ripple = state.active_ripple or graph.resolve_ripple(storage, state.active_plan, last_event)
 
         st.subheader(c["trace_heading"])
         changed = world.objects[ripple.visible_trace.object_id]

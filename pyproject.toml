@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Small Moments: The Village Learns Your Pace. A 7-day jam vertical slice."
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=0.120.2",
     "pydantic>=2.7",
     "streamlit>=1.36",
 ]

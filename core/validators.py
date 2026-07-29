@@ -15,6 +15,7 @@ from core.schemas import (
     NPCUtterance,
     PlayerEvent,
     PlayerPracticeProfile,
+    PredictionOption,
     QuestTemplate,
     ScenePlan,
     WorldRipplePlan,
@@ -109,6 +110,15 @@ def validate_scene_plan(
             plan.reflection_framing,
         ]
     )
+
+
+def validate_prediction_options(options: list[PredictionOption]) -> None:
+    if not 3 <= len(options) <= 5:
+        raise RuleViolation(f"prediction options must number 3 to 5, got {len(options)}")
+    ids = [o.option_id for o in options]
+    if len(ids) != len(set(ids)):
+        raise RuleViolation("prediction option ids must be unique")
+    _safety_sweep([o.text for o in options])
 
 
 def validate_npc_brief(

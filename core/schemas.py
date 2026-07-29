@@ -296,6 +296,14 @@ class AllowedContentRegistry(BaseModel):
     prediction_prompt_ids: set[str]
 
 
+class PredictionOption(BaseModel):
+    """One selectable feared-outcome option on the prediction screen. Base
+    options are authored; call A may replace them with personalized ones."""
+
+    option_id: str
+    text: str = Field(max_length=160)
+
+
 class SelectionCandidate(BaseModel):
     """One scored scene candidate from the module selector, kept for the
     developer view (spec section 21)."""
@@ -328,5 +336,7 @@ class PlayerState(BaseModel):
     events: list[PlayerEvent] = []
     transcripts: list[SceneTranscript] = []
     selection_candidates: list[SelectionCandidate] = []
+    active_prediction_options: list[PredictionOption] = []
     active_plan: ScenePlan | None = None
     active_npc_brief: NPCBrief | None = None
+    active_ripple: WorldRipplePlan | None = None
