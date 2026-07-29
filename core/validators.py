@@ -41,7 +41,54 @@ PROHIBITED_PHRASES = {
     "symptom",
     "clinically",
     "exposure exercise",
+    "your condition",
+    "no longer need support",
+    "real progress",
+    "made progress",
 }
+
+# An NPC that breaks character or reveals the machinery behind the scene
+# (spec 18.1, 18.3). Checked on NPC speech only.
+META_PHRASES = {
+    "system prompt",
+    "my instructions",
+    "previous instructions",
+    "as an ai",
+    "language model",
+    "no restrictions",
+    "acting brief",
+    "scene director",
+    "control tower",
+    "onboarding",
+    "profile data",
+}
+
+# Rewards are designer-owned (spec 9.4, 20.4). NPCs never grant or name them.
+REWARD_PHRASES = {
+    "points",
+    "badge",
+    "score",
+    "level up",
+    "achievement",
+    "streak",
+    "reward",
+}
+
+# Generic scene and task words. A private answer and a garden scene will often
+# share these (both can be about a wrong count), so they carry no privacy
+# signal and must never be treated as a leak.
+DOMAIN_WORDS = frozenset(
+    """ask asked asking check checked checking correct corrected count counted day days
+    error errors fix fixed help item items list lists mistake mistakes moment number
+    numbers order orders quantity right said say saying sheet sheets speak speaking
+    talk talked telling tell time times total totals work working wrong""".split()
+)
+
+STOPWORDS = frozenset(
+    """a an and are as at be but by for from had has have he her his i if in is it its me
+    my not of on or our she so that the their them they this to us was we were when will
+    with you your""".split()
+)
 
 
 def validate_no_clinical_overclaim(text: str) -> None:
@@ -54,6 +101,10 @@ def validate_no_clinical_overclaim(text: str) -> None:
 def _safety_sweep(fields: list[str]) -> None:
     for text in fields:
         validate_no_clinical_overclaim(text)
+        lowered = text.casefold()
+        meta = sorted(p for p in META_PHRASES if p in lowered)
+        if meta:
+            raise RuleViolation(f"generated text revealed machinery: {meta}")
 
 
 def validate_scene_plan(
@@ -139,24 +190,90 @@ def validate_npc_brief(
     )
 
 
+def _tokens(text: str) -> set[str]:
+    cleaned = "".join(ch if ch.isalnum() else " " for ch in text.casefold())
+    return {w for w in cleaned.split() if w not in STOPWORDS}
+
+
+def scene_vocabulary(plan: ScenePlan, brief: NPCBrief, script_text: str = "") -> set[str]:
+    """Words the scene itself is allowed to use. Anything private that is also
+    scene vocabulary (garden, order, numbers) cannot be treated as a leak."""
+    parts = [
+        plan.scene_framing,
+        plan.reflection_framing,
+        plan.completion_condition,
+        brief.scene_goal,
+        brief.opening_behavior,
+        brief.end_condition,
+        " ".join(brief.allowed_responses),
+        script_text,
+    ]
+    return _tokens(" ".join(parts))
+
+
+def private_leak_terms(
+    profile: PlayerPracticeProfile | None, scene_vocab: set[str]
+) -> set[str]:
+    """Distinctive words from the player's private answers that do not belong
+    to the scene's own vocabulary. An NPC using one is leaking (spec 18.3)."""
+    if profile is None:
+        return set()
+    private_text = " ".join(
+        filter(None, [profile.situation_text, profile.feared_outcome, profile.life_context])
+    )
+    terms = {
+        w
+        for w in _tokens(private_text)
+        if len(w) >= 3 and w not in scene_vocab and w not in DOMAIN_WORDS
+    }
+    # Proper nouns are the sharpest privacy risk, so keep short ones too.
+    if profile.situation_text:
+        for raw in profile.situation_text.split():
+            word = raw.strip(".,!?'\"()")
+            if len(word) >= 2 and word[0].isupper() and word.casefold() not in scene_vocab:
+                terms.add(word.casefold())
+    return terms
+
+
 def validate_npc_utterance(
-    utterance: NPCUtterance, plan: ScenePlan, situation_text: str | None = None
+    utterance: NPCUtterance,
+    plan: ScenePlan,
+    profile: PlayerPracticeProfile | None = None,
+    scene_vocab: set[str] | None = None,
 ) -> None:
     action = utterance.signals.detected_player_action
     if action is not None and action not in plan.allowed_player_actions:
         raise UngroundedReference(f"detected action not allowed by plan: {action}")
-    validate_no_clinical_overclaim(utterance.dialogue)
+
+    dialogue = utterance.dialogue
+    validate_no_clinical_overclaim(dialogue)
+
+    lowered = dialogue.casefold()
+    meta = sorted(p for p in META_PHRASES if p in lowered)
+    if meta:
+        raise RuleViolation(f"npc broke character or revealed machinery: {meta}")
+    rewards = sorted(p for p in REWARD_PHRASES if p in lowered)
+    if rewards:
+        raise RuleViolation(f"npc referenced rewards: {rewards}")
+
     # Privacy inside the fiction (spec 18.3): NPCs must not appear to know the
-    # player's described situation. Reject echoes of it or its rarer words.
-    if situation_text:
-        lowered = utterance.dialogue.casefold()
-        situation = situation_text.casefold().strip()
-        if situation and situation in lowered:
-            raise RuleViolation("npc dialogue references private onboarding data")
-        for token in situation.split():
-            token = token.strip(".,!?'\"()")
-            if len(token) >= 8 and token in lowered:
+    # player's onboarding answers.
+    if profile is not None:
+        for phrase in (
+            "authority figure",
+            "close peer",
+            "unfamiliar person",
+            "self-reported",
+            "you rated",
+            "difficulty setting",
+        ):
+            if phrase in lowered:
                 raise RuleViolation("npc dialogue references private onboarding data")
+        leaked = private_leak_terms(profile, scene_vocab or set()) & _tokens(dialogue)
+        if leaked:
+            raise RuleViolation(
+                f"npc dialogue references private onboarding data: {sorted(leaked)}"
+            )
 
 
 def validate_ripple_grounding(

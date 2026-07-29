@@ -10,6 +10,7 @@ from core.registry import load_quest_templates, load_registry
 from core.schemas import NPCBrief, NPCUtterance, SceneSignals, ScenePlan
 from core.storage import DEFAULT_CONTENT_DIR
 from core.validators import (
+    scene_vocabulary,
     validate_npc_brief,
     validate_npc_utterance,
     validate_scene_plan,
@@ -18,6 +19,14 @@ from control_tower import graph
 from control_tower.llm.fake import FakeLLMClient
 
 SITUATION = "speaking up in weekly lab meetings when my professor is wrong"
+
+
+def _profile_with_situation(storage):
+    profile = next(
+        p for p in storage.load_demo_profiles() if p.profile_id == "maya_new_employee"
+    ).model_copy(deep=True)
+    profile.situation_text = SITUATION
+    return profile
 
 
 def _plan() -> ScenePlan:
@@ -35,20 +44,24 @@ def test_npc_that_diagnoses_is_rejected():
         validate_npc_utterance(utterance, _plan())
 
 
-def test_npc_that_leaks_private_situation_is_rejected():
+def test_npc_that_leaks_private_situation_is_rejected(storage):
     utterance = NPCUtterance(
         dialogue="Is this like those lab meetings with your professor?",
         signals=SceneSignals(),
     )
     with pytest.raises(RuleViolation):
-        validate_npc_utterance(utterance, _plan(), situation_text=SITUATION)
+        validate_npc_utterance(
+            utterance, _plan(), profile=_profile_with_situation(storage)
+        )
 
 
-def test_npc_dialogue_without_leak_passes_privacy_gate():
+def test_npc_dialogue_without_leak_passes_privacy_gate(storage):
     utterance = NPCUtterance(
         dialogue="Let me check the sheet against the crates.", signals=SceneSignals()
     )
-    validate_npc_utterance(utterance, _plan(), situation_text=SITUATION)
+    validate_npc_utterance(
+        utterance, _plan(), profile=_profile_with_situation(storage)
+    )
 
 
 def test_invented_npc_in_brief_is_rejected():

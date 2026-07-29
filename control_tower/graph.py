@@ -5,6 +5,7 @@ from authored fixtures, scripted scene, event collection, ripple, reducer.
 In M3 the fixture steps gain live counterparts behind the same functions.
 """
 
+import json
 import uuid
 from datetime import datetime, timezone
 
@@ -36,6 +37,7 @@ from core.schemas import (
 )
 from core.storage import Storage
 from core.validators import (
+    scene_vocabulary,
     validate_npc_brief,
     validate_npc_utterance,
     validate_prediction_options,
@@ -548,7 +550,12 @@ def player_utterance(storage: Storage, state: PlayerState, text: str, llm="auto"
     try:
         utterance = client.npc_turn(ctx)
         validate_npc_utterance(
-            utterance, plan, situation_text=state.profile.situation_text if state.profile else None
+            utterance,
+            plan,
+            profile=state.profile,
+            scene_vocab=scene_vocabulary(
+                plan, state.active_npc_brief, json.dumps(script)
+            ),
         )
         ls.failure_streak = 0
         _append_turn(state, npc["npc_id"], utterance.dialogue, signals=utterance.signals, validation="ok")
