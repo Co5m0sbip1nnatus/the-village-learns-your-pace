@@ -279,6 +279,7 @@ class SessionState(BaseModel):
     active_plan_id: str | None = None
     dev_mode: bool = False
     live_llm: bool = False
+    follow_up_accepted: bool = False
 
 
 class AllowedContentRegistry(BaseModel):
@@ -294,6 +295,18 @@ class AllowedContentRegistry(BaseModel):
     follow_up_ids: set[str]
     quest_ids: set[str]
     prediction_prompt_ids: set[str]
+
+
+class LiveSceneState(BaseModel):
+    """Runtime state of one live NPC scene, managed by graph + scene monitor."""
+
+    plan_id: str
+    npc_turns: int = 0
+    failure_streak: int = 0
+    forced_scripted: bool = False
+    crisis_paused: bool = False
+    show_support_hint: bool = False
+    directives: list[MonitorDirective] = []
 
 
 class PredictionOption(BaseModel):
@@ -340,3 +353,4 @@ class PlayerState(BaseModel):
     active_plan: ScenePlan | None = None
     active_npc_brief: NPCBrief | None = None
     active_ripple: WorldRipplePlan | None = None
+    live_scene: LiveSceneState | None = None

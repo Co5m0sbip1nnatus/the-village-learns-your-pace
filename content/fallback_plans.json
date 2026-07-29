@@ -157,6 +157,162 @@
         },
         "reflection_line": "The village remembered what you contributed."
       }
+    },
+    "label_supply_shelves": {
+      "scene": {
+        "plan_id": "plan_garden_label_shelves",
+        "profile_id": "PLACEHOLDER",
+        "quest_id": "garden_gathering_follow_up",
+        "target_skill": "asking_for_help",
+        "scene_problem_id": "label_supply_shelves",
+        "lead_npc_id": "theo",
+        "support": {
+          "prepared_example": false,
+          "companion_npc_id": null,
+          "npc_initiates": true,
+          "private_context": true,
+          "time_pressure": "low"
+        },
+        "practice_module_id": "prediction_outcome",
+        "prediction_prompt_id": "prediction_asking_help",
+        "allowed_player_actions": [
+          "ask_for_help",
+          "postpone"
+        ],
+        "completion_condition": "player_asks_for_help_or_postpones",
+        "rationale": "The follow-up continues yesterday's contribution and practices asking for help in a familiar, low-pressure setting.",
+        "evidence_ids_used": [],
+        "scene_framing": "Back at the garden, the follow-through on yesterday's catch is waiting, and it is more than two hands can do alone.",
+        "reflection_framing": "Set the outcome you feared next to how Theo answered the ask."
+      },
+      "npc_brief": {
+        "npc_id": "theo",
+        "scene_goal": "prepare shelf labels alongside the player and respond plainly if asked to help",
+        "tone": "practical, calm, brief",
+        "opening_behavior": "greets the player, mentions yesterday's corrected order, and starts sorting label cards",
+        "allowed_responses": [
+          "keeps working alongside the player",
+          "accepts a request for help without fuss",
+          "answers practical questions about the shelves",
+          "accepts postponing without pressure"
+        ],
+        "prohibited_behaviors": [
+          "mock mistakes",
+          "overpraise normal requests",
+          "act as therapist",
+          "pressure the player",
+          "mention anxiety or therapy"
+        ],
+        "end_condition": "labels handled together or player postpones",
+        "memory_callback_facts": [
+          "player_asked_for_help"
+        ]
+      },
+      "ripple": {
+        "visible_trace": {
+          "object_id": "supply_shelves",
+          "allowed_state_id": "labeled",
+          "grounded_event_id": "PLACEHOLDER"
+        },
+        "npc_memory": {
+          "npc_id": "theo",
+          "fact_id": "player_asked_for_help",
+          "grounded_event_id": "PLACEHOLDER",
+          "callback_text": "Faster with two, like you said. The shelves read clean now."
+        },
+        "community_ripple": {
+          "actor_npc_id": "mina",
+          "action_id": "restocks_by_labels",
+          "grounded_event_id": "PLACEHOLDER",
+          "short_description": "Mina restocks the crates by the new labels without asking where anything goes."
+        },
+        "gentle_follow_up": {
+          "event_id": "join_the_gathering",
+          "title": "Join the gathering this evening",
+          "optional": true,
+          "source_event_id": "PLACEHOLDER",
+          "target_skill": "joining_group"
+        },
+        "reflection_line": "The village runs a little smoother because you spoke up twice."
+      }
+    },
+    "welcome_sign_text": {
+      "scene": {
+        "plan_id": "plan_garden_welcome_sign",
+        "profile_id": "PLACEHOLDER",
+        "quest_id": "garden_gathering_follow_up",
+        "target_skill": "expressing_preference",
+        "scene_problem_id": "welcome_sign_text",
+        "lead_npc_id": "ava",
+        "support": {
+          "prepared_example": false,
+          "companion_npc_id": "ava",
+          "npc_initiates": true,
+          "private_context": false,
+          "time_pressure": "low"
+        },
+        "practice_module_id": "prediction_outcome",
+        "prediction_prompt_id": "prediction_expressing_preference",
+        "allowed_player_actions": [
+          "propose_sign_text",
+          "postpone"
+        ],
+        "completion_condition": "player_proposes_sign_text_or_postpones",
+        "rationale": "The follow-up builds on yesterday's decoration choice and practices voicing a preference one step further, in words this time.",
+        "evidence_ids_used": [],
+        "scene_framing": "The garden almost speaks for itself now. The last word, literally, is yours.",
+        "reflection_framing": "Set the outcome you feared next to how Ava took your words."
+      },
+      "npc_brief": {
+        "npc_id": "ava",
+        "scene_goal": "ask the player what the welcome sign should say and paint their words",
+        "tone": "warm, grounded, not overly cheerful",
+        "opening_behavior": "stands by the blank sign with a brush, mentions the centerpiece the player chose, and asks what the sign should say",
+        "allowed_responses": [
+          "repeats the player's words back once to confirm",
+          "responds with practical painting logistics",
+          "declines to choose on the player's behalf, gently",
+          "accepts postponing without pressure"
+        ],
+        "prohibited_behaviors": [
+          "choose on behalf of the player",
+          "pressure the player",
+          "interpret symptoms",
+          "treat any wording as the correct answer",
+          "mention anxiety or therapy"
+        ],
+        "end_condition": "sign text chosen or player postpones",
+        "memory_callback_facts": [
+          "player_chose_sign_text"
+        ]
+      },
+      "ripple": {
+        "visible_trace": {
+          "object_id": "welcome_sign",
+          "allowed_state_id": "message_painted",
+          "grounded_event_id": "PLACEHOLDER"
+        },
+        "npc_memory": {
+          "npc_id": "ava",
+          "fact_id": "player_chose_sign_text",
+          "grounded_event_id": "PLACEHOLDER",
+          "callback_text": "People kept reading your sign out loud as they came in. It set the tone."
+        },
+        "community_ripple": {
+          "actor_npc_id": "theo",
+          "action_id": "mounts_welcome_sign",
+          "grounded_event_id": "PLACEHOLDER",
+          "short_description": "Theo mounts the finished sign where the path meets the gate."
+        },
+        "gentle_follow_up": {
+          "event_id": "join_the_gathering",
+          "title": "Join the gathering this evening",
+          "optional": true,
+          "source_event_id": "PLACEHOLDER",
+          "target_skill": "joining_group"
+        },
+        "reflection_line": "The village sounds a little more like you now."
+      }
     }
   }
 }

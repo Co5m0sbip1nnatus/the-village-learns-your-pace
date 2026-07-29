@@ -1,13 +1,34 @@
 {
   "objects": {
     "garden_supply_crates": {
-      "allowed_states": ["incorrect_order_pending", "correct_quantity_delivered"]
+      "allowed_states": [
+        "incorrect_order_pending",
+        "correct_quantity_delivered"
+      ]
     },
     "garden_centerpiece": {
-      "allowed_states": ["undecorated", "selected_style_installed"]
+      "allowed_states": [
+        "undecorated",
+        "selected_style_installed"
+      ]
     },
     "garden_bulletin_board": {
-      "allowed_states": ["original_order_posted", "revised_order_posted"]
+      "allowed_states": [
+        "original_order_posted",
+        "revised_order_posted"
+      ]
+    },
+    "supply_shelves": {
+      "allowed_states": [
+        "unlabeled",
+        "labeled"
+      ]
+    },
+    "welcome_sign": {
+      "allowed_states": [
+        "blank",
+        "message_painted"
+      ]
     }
   },
   "action_ids": {
@@ -16,15 +37,20 @@
       "use_prepared_sentence",
       "select_decoration",
       "explain_choice",
-      "postpone"
+      "postpone",
+      "ask_for_help",
+      "propose_sign_text"
     ],
     "npc": [
       "organizes_correct_supplies",
-      "builds_matching_frame"
+      "builds_matching_frame",
+      "restocks_by_labels",
+      "mounts_welcome_sign"
     ]
   },
   "follow_up_ids": [
     "help_label_supply_shelves",
-    "choose_welcome_sign_text"
+    "choose_welcome_sign_text",
+    "join_the_gathering"
   ]
 }

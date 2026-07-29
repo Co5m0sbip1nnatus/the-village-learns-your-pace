@@ -15,6 +15,16 @@
       "object_id": "garden_bulletin_board",
       "state_id": "original_order_posted",
       "visible": true
+    },
+    "supply_shelves": {
+      "object_id": "supply_shelves",
+      "state_id": "unlabeled",
+      "visible": true
+    },
+    "welcome_sign": {
+      "object_id": "welcome_sign",
+      "state_id": "blank",
+      "visible": true
     }
   },
   "npc_memories": [],

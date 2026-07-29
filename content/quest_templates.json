@@ -5,11 +5,53 @@
       "title": "Preparing the Community Garden",
       "location_id": "community_garden",
       "shared_story_goal": "prepare the garden for a neighborhood gathering",
-      "allowed_target_skills": ["correcting_mistakes", "expressing_preference"],
-      "allowed_scene_problems": ["incorrect_supply_order", "decoration_choice"],
-      "allowed_npc_ids": ["theo", "ava", "mina"],
-      "allowed_module_ids": ["prediction_outcome"],
-      "allowed_world_trace_ids": ["corrected_supplies", "selected_decoration"],
+      "allowed_target_skills": [
+        "correcting_mistakes",
+        "expressing_preference"
+      ],
+      "allowed_scene_problems": [
+        "incorrect_supply_order",
+        "decoration_choice"
+      ],
+      "allowed_npc_ids": [
+        "theo",
+        "ava",
+        "mina"
+      ],
+      "allowed_module_ids": [
+        "prediction_outcome"
+      ],
+      "allowed_world_trace_ids": [
+        "corrected_supplies",
+        "selected_decoration"
+      ],
+      "max_audience_size": 2
+    },
+    {
+      "quest_id": "garden_gathering_follow_up",
+      "title": "Before the Gathering",
+      "location_id": "community_garden",
+      "shared_story_goal": "finish the last touches before the neighborhood gathering",
+      "allowed_target_skills": [
+        "asking_for_help",
+        "expressing_preference"
+      ],
+      "allowed_scene_problems": [
+        "label_supply_shelves",
+        "welcome_sign_text"
+      ],
+      "allowed_npc_ids": [
+        "theo",
+        "ava",
+        "mina"
+      ],
+      "allowed_module_ids": [
+        "prediction_outcome"
+      ],
+      "allowed_world_trace_ids": [
+        "labeled_shelves",
+        "painted_sign"
+      ],
       "max_audience_size": 2
     }
   ]

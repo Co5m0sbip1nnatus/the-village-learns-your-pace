@@ -7,7 +7,13 @@ from core.storage import Storage
 STATE_TEXT = {
     "correct_quantity_delivered": "The correct supply crates arrived and are stacked by the garden beds. The revised order sheet hangs on the board.",
     "selected_style_installed": "The centerpiece you chose is set up in the middle of the garden.",
+    "labeled": "Every shelf carries a clear label now, in two kinds of handwriting.",
+    "message_painted": "The welcome sign carries the words you chose, drying in the morning sun.",
 }
+
+
+def _accept(storage: Storage, state: PlayerState) -> None:
+    graph.start_follow_up(storage, state)
 
 
 def _replay(storage: Storage, state: PlayerState) -> None:
@@ -51,6 +57,15 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
             follow_up = world.follow_up_events[-1]
             st.subheader(c["follow_up_heading"])
             st.write(f"{follow_up.title}. {c['follow_up_note']}")
+            if not state.session.follow_up_accepted:
+                st.button(
+                    f"Accept: {follow_up.title}",
+                    key="accept_follow_up",
+                    type="primary",
+                    use_container_width=True,
+                    on_click=_accept,
+                    args=(storage, state),
+                )
 
         st.caption(ripple.reflection_line)
 

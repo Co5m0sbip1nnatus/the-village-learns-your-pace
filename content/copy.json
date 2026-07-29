@@ -16,7 +16,12 @@
       "joining_group": "Joining a group"
     },
     "context_question": "Where does this matter most?",
-    "context_options": ["Work", "School", "Everyday errands", "Friends or community"],
+    "context_options": [
+      "Work",
+      "School",
+      "Everyday errands",
+      "Friends or community"
+    ],
     "counterpart_question": "Who do you usually face in that moment?",
     "counterpart_options": {
       "authority_figure": "Someone with authority over me (a boss, a professor)",
@@ -55,7 +60,9 @@
   "quest": {
     "heading": "The community garden",
     "prepared_hint": "You have a prepared sentence ready if you want it.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "crisis_line": "This prototype cannot provide emergency or clinical support. Let's pause the scene here. It is completely fine to step away.",
+    "input_placeholder": "Say something to {npc}..."
   },
   "reflection": {
     "heading": "What actually happened",

@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from core.schemas import (
     NPCBrief,
+    NPCUtterance,
     PlayerEvent,
     PlayerPracticeProfile,
     PredictionOption,
@@ -91,8 +92,25 @@ class RippleCompositionInput(BaseModel):
     transcript_lines: list[str] = []
 
 
+class NPCTurnInput(BaseModel):
+    """Call B request: one NPC reply under the brief and active directives."""
+
+    npc_id: str
+    npc_display_name: str
+    npc_tone: str
+    npc_default_behavior: str
+    npc_must_not: list[str]
+    brief: NPCBrief
+    allowed_player_actions: list[str]
+    transcript_lines: list[str]
+    player_text: str
+    directives: list[str] = []
+
+
 class LLMClient(Protocol):
     def compose_scene(self, ctx: SceneCompositionInput) -> SceneCompositionOutput: ...
+
+    def npc_turn(self, ctx: NPCTurnInput) -> NPCUtterance: ...
 
     def compose_ripple(self, ctx: RippleCompositionInput) -> WorldRipplePlan: ...
 

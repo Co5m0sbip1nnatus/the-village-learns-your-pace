@@ -139,11 +139,24 @@ def validate_npc_brief(
     )
 
 
-def validate_npc_utterance(utterance: NPCUtterance, plan: ScenePlan) -> None:
+def validate_npc_utterance(
+    utterance: NPCUtterance, plan: ScenePlan, situation_text: str | None = None
+) -> None:
     action = utterance.signals.detected_player_action
     if action is not None and action not in plan.allowed_player_actions:
         raise UngroundedReference(f"detected action not allowed by plan: {action}")
     validate_no_clinical_overclaim(utterance.dialogue)
+    # Privacy inside the fiction (spec 18.3): NPCs must not appear to know the
+    # player's described situation. Reject echoes of it or its rarer words.
+    if situation_text:
+        lowered = utterance.dialogue.casefold()
+        situation = situation_text.casefold().strip()
+        if situation and situation in lowered:
+            raise RuleViolation("npc dialogue references private onboarding data")
+        for token in situation.split():
+            token = token.strip(".,!?'\"()")
+            if len(token) >= 8 and token in lowered:
+                raise RuleViolation("npc dialogue references private onboarding data")
 
 
 def validate_ripple_grounding(

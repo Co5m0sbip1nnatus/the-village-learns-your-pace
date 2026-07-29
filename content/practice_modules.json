@@ -49,6 +49,29 @@
               "text": "It may just go fine."
             }
           ]
+        },
+        {
+          "prompt_id": "prediction_asking_help",
+          "target_skill": "asking_for_help",
+          "question": "What do you think may happen if you ask for a hand?",
+          "options": [
+            {
+              "option_id": "they_think_im_helpless",
+              "text": "He may think I cannot manage on my own."
+            },
+            {
+              "option_id": "im_a_bother",
+              "text": "I may be interrupting his own work."
+            },
+            {
+              "option_id": "awkward_ask",
+              "text": "The ask itself will come out awkward."
+            },
+            {
+              "option_id": "it_goes_fine",
+              "text": "He may just say yes."
+            }
+          ]
         }
       ]
     }

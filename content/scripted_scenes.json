@@ -31,7 +31,8 @@
           "npc_reply": "No rush. The order does not go out until tomorrow.",
           "outcome_summary": "You decided to come back to it later. Theo kept sorting crates, and nothing changed between you."
         }
-      ]
+      ],
+      "live_fallback_line": "Sorry, lost my thread for a second. Where were we with the list?"
     },
     "decoration_choice": {
       "npc_id": "ava",
@@ -71,6 +72,67 @@
           "requires_support": null,
           "npc_reply": "Of course. The plans will be on the table whenever you are ready.",
           "outcome_summary": "You asked for more time. Ava left the plans on the table, and the afternoon went on."
+        }
+      ],
+      "live_fallback_line": "Sorry, I drifted for a moment. Which plan were we talking about?"
+    },
+    "label_supply_shelves": {
+      "npc_id": "theo",
+      "opening_lines": [
+        "Morning again. The right crates came in, thanks to your catch yesterday.",
+        "I want labels on every shelf before people arrive. My handwriting is a disaster and there are forty cards here."
+      ],
+      "live_fallback_line": "Sorry, lost my thread for a second. Where were we with the labels?",
+      "choices": [
+        {
+          "choice_id": "ask_help",
+          "text": "Could you hold the cards while I write? It would go twice as fast with two of us.",
+          "action_id": "ask_for_help",
+          "requires_support": null,
+          "npc_reply": "Course. You write, I will stick them up.",
+          "outcome_summary": "Theo said yes without a second thought, and the shelves were done before noon."
+        },
+        {
+          "choice_id": "postpone",
+          "text": "I might come back to the shelves later.",
+          "action_id": "postpone",
+          "requires_support": null,
+          "npc_reply": "They are not going anywhere. Come find me if you want a hand.",
+          "outcome_summary": "You left the shelves for later. Theo kept sorting cards on his own."
+        }
+      ]
+    },
+    "welcome_sign_text": {
+      "npc_id": "ava",
+      "opening_lines": [
+        "The centerpiece you picked settled the whole look of the garden.",
+        "One thing is missing. The welcome sign is blank, and I am not going to be the one who decides it."
+      ],
+      "live_fallback_line": "Sorry, I drifted for a moment. What should the sign say?",
+      "choices": [
+        {
+          "choice_id": "warm_words",
+          "text": "How about: Come in, the garden waited for you.",
+          "action_id": "propose_sign_text",
+          "requires_support": null,
+          "npc_reply": "That sounds like this place. I will paint it before the light goes.",
+          "outcome_summary": "Ava repeated your words once, nodded, and picked up the brush."
+        },
+        {
+          "choice_id": "simple_words",
+          "text": "Just: Welcome, neighbors. Simple and true.",
+          "action_id": "propose_sign_text",
+          "requires_support": null,
+          "npc_reply": "Simple and true. It will read well from the gate.",
+          "outcome_summary": "Ava repeated your words once, nodded, and picked up the brush."
+        },
+        {
+          "choice_id": "postpone",
+          "text": "Could I think on it a little?",
+          "action_id": "postpone",
+          "requires_support": null,
+          "npc_reply": "Take your time. A sign is worth getting right.",
+          "outcome_summary": "You held onto the words for now. The sign stayed blank, patient as ever."
         }
       ]
     }

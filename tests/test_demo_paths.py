@@ -159,3 +159,36 @@ def test_daniel_framing_lines_load_from_fixtures(storage):
     state, _, _ = _run_scene(storage, "daniel_grad_student", "pick_lanterns")
     assert state.active_plan.scene_framing
     assert "Ava" in state.active_plan.reflection_framing
+
+
+def test_day_two_follow_up_reads_long_term_memory(storage):
+    state, event, _ = _run_scene(storage, "maya_new_employee", "mention_error")
+    graph.advance_day(storage, state, event)
+
+    state = storage.load_player_state()
+    state, candidates = graph.start_follow_up(storage, state)
+
+    assert state.active_plan.quest_id == "garden_gathering_follow_up"
+    assert state.active_plan.scene_problem_id == "label_supply_shelves"
+    assert candidates[0].breakdown == {"accepted_follow_up": 1}
+    # The read path: the NPC brief is seeded with what Theo already remembers.
+    assert "player_checked_supply_order" in state.active_npc_brief.memory_callback_facts
+    digest = graph.build_history_digest(state, storage.load_world_state())
+    assert "player_checked_supply_order" in digest.npc_memory_facts
+    assert "mention_quantity_error" in digest.recent_actions
+
+    state = graph.record_prediction(storage, state, "they_think_im_helpless", Confidence.LOW)
+    script = graph.scene_script(storage, state.active_plan)
+    choice = next(c for c in script["choices"] if c["choice_id"] == "ask_help")
+    state, event = graph.complete_scene(storage, state, choice)
+
+    world = graph.advance_day(storage, state, event)
+    assert world.day == 3
+    assert world.objects["supply_shelves"].state_id == "labeled"
+    assert world.objects["garden_supply_crates"].state_id == "correct_quantity_delivered"
+    assert [m.fact_id for m in world.npc_memories] == [
+        "player_checked_supply_order",
+        "player_asked_for_help",
+    ]
+    assert world.follow_up_events[-1].event_id == "join_the_gathering"
+    assert state.session.follow_up_accepted is True

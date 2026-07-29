@@ -15,12 +15,16 @@ from core.schemas import (
 SCENE_PROBLEM_SKILL: dict[str, TargetSkill] = {
     "incorrect_supply_order": TargetSkill.CORRECTING_MISTAKES,
     "decoration_choice": TargetSkill.EXPRESSING_PREFERENCE,
+    "label_supply_shelves": TargetSkill.ASKING_FOR_HELP,
+    "welcome_sign_text": TargetSkill.EXPRESSING_PREFERENCE,
 }
 
 # Which support preferences each authored scene configuration honors.
 SCENE_PROBLEM_SUPPORTS: dict[str, set[str]] = {
     "incorrect_supply_order": {"prepared_example", "extra_time"},
     "decoration_choice": {"familiar_companion", "npc_initiates"},
+    "label_supply_shelves": set(),
+    "welcome_sign_text": set(),
 }
 
 # Player actions that hint at a scene problem, used as a weak gameplay signal.
