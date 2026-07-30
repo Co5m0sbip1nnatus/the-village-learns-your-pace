@@ -22,6 +22,9 @@ authored quest. The specifics of the scene, the character the player meets, the
 support they are offered, and the wording throughout are composed per player
 from what they said about their own situation.
 
+The ten minute presentation for this jam is in
+[`docs/village_jam_deck.pptx`](docs/village_jam_deck.pptx).
+
 ## Why CBT
 
 I did not want to invent a mechanic and attach a wellbeing claim to it, so I
