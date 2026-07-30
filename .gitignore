@@ -6,3 +6,10 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .claude/
+
+# Internal working material, not published
+CLAUDE.md
+docs/Jam_FULL_CONTEXT.md
+docs/DEMO_PROMPTS.md
+docs/DEMO_SCRIPT.md
+docs/PRESENTATION_SCRIPT.md
