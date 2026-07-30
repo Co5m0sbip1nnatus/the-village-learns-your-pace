@@ -7,9 +7,8 @@ __pycache__/
 .DS_Store
 .claude/
 
-# Internal working material, not published
+# Internal working material, not published.
+# docs/ ships empty apart from .gitkeep, for slides added later.
 CLAUDE.md
-docs/Jam_FULL_CONTEXT.md
-docs/DEMO_PROMPTS.md
-docs/DEMO_SCRIPT.md
-docs/PRESENTATION_SCRIPT.md
+docs/*
+!docs/.gitkeep

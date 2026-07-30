@@ -138,7 +138,7 @@ ui/               screens, theme, garden panel
 content/          authored quests, characters, fallback plans, scripted scenes, copy
 data/             runtime state, gitignored
 tests/
-docs/             technical design document
+docs/             presentation material
 ```
 
 `control_tower/llm/` is the only package that imports a model SDK, and a test
