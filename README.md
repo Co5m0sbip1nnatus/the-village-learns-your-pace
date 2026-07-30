@@ -56,11 +56,27 @@ load-bearing in this design rather than decorative.
 Onboarding collects six structured answers along with a short free-text
 description of the situation the player finds hard.
 
-A control tower reads that profile and assembles the scene. It selects from a
-registry of scenes, characters, and support configurations that a designer
-approved in advance, then generates the narration, the character brief, and the
-prediction options for this specific player. It cannot introduce a character or
-a location that does not already exist in the content registry.
+A control tower sits between the player and the model. It reads the profile and
+composes the scene: selecting from a registry of scenes, characters, and support
+configurations that a designer approved in advance, then generating the
+narration, the character brief, and the prediction options for this specific
+player. It cannot introduce a character or a location that does not already
+exist in the content registry.
+
+During the scene the character is a live model acting from that brief. It is not
+a chatbot with a personality prompt. It has a scene goal, an allowed set of
+actions it may recognize, and a list of things it must never do. The player can
+type freely or use the suggested options, which stay available at every turn.
+
+The tower also supervises the scene as it runs. Deterministic code counts turns,
+injects a directive to wrap up when the scene has gone on long enough, drops to
+a scripted fallback after repeated validation failures, and halts the scene
+before the model is ever called if crisis language appears in the player's text.
+Every one of those decisions is written to an audit log.
+
+The model is called in three places: once to compose the scene, once per
+conversation turn, and once to compose what changes in the world afterward.
+Nothing else in the system is generated.
 
 Two invariants hold throughout:
 
