@@ -22,6 +22,14 @@ def _replay(storage: Storage, state: PlayerState) -> None:
     st.toast("Replayed. Nothing was duplicated.")
 
 
+def _ask_reset() -> None:
+    st.session_state["confirm_reset"] = True
+
+
+def _cancel_reset() -> None:
+    st.session_state["confirm_reset"] = False
+
+
 def _reset(storage: Storage) -> None:
     graph.reset(storage)
     for key in list(st.session_state.keys()):
@@ -76,18 +84,34 @@ def render(storage: Storage, state: PlayerState, copy: dict) -> None:
         st.caption(ripple.reflection_line)
 
     st.divider()
-    col1, col2 = st.columns(2)
+
+    # Replaying is safe and is part of the demo, so it stays the visible action.
     if last_event is not None and last_event.action_id != "postpone":
-        col1.button(
+        st.button(
             c["replay"],
             use_container_width=True,
             on_click=_replay,
             args=(storage, state),
         )
-    col2.button(
-        c["reset"],
-        type="primary",
-        use_container_width=True,
-        on_click=_reset,
-        args=(storage,),
-    )
+
+    # Starting over erases everything, so it sits apart, unstyled, and asks
+    # first. A single stray click during the demo must not reset the village.
+    st.write("")
+    if st.session_state.get("confirm_reset"):
+        st.warning(c["reset_confirm_question"])
+        confirm, cancel = st.columns(2)
+        confirm.button(
+            c["reset_confirm_yes"],
+            use_container_width=True,
+            on_click=_reset,
+            args=(storage,),
+        )
+        cancel.button(
+            c["reset_cancel"],
+            type="primary",
+            use_container_width=True,
+            on_click=_cancel_reset,
+        )
+    else:
+        _, right = st.columns([2, 1])
+        right.button(c["reset"], use_container_width=True, on_click=_ask_reset)

@@ -80,8 +80,11 @@
     "follow_up_heading": "A small invitation",
     "follow_up_note": "Only if you feel like it. Nothing changes if you pass.",
     "postponed_line": "The garden is quiet. The order sheet is still on the board, and tomorrow is another day.",
-    "replay": "Replay this day",
-    "reset": "Start over"
+    "replay": "Replay yesterday (nothing duplicates)",
+    "reset": "Start over from day 1",
+    "reset_confirm_question": "This erases the village and the profile. Start from day 1?",
+    "reset_confirm_yes": "Yes, erase and start over",
+    "reset_cancel": "Keep playing"
   },
   "dev_view": {
     "heading": "Control tower",
