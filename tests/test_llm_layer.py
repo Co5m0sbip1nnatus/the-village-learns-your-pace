@@ -49,7 +49,9 @@ class ForgedRippleClient(FakeLLMClient):
 
 
 def test_settings_default_to_offline(tmp_path, monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    """With nothing configured at all, the app runs offline on fixtures."""
+    for var in ("ANTHROPIC_API_KEY", "JAM_LIVE_LLM", "JAM_LLM_PROVIDER"):
+        monkeypatch.delenv(var, raising=False)
     settings = LLMSettings.load(tmp_path)
     assert settings.live is False
     assert settings.provider == "fake"
@@ -106,3 +108,16 @@ def test_llm_sdk_imports_stay_inside_the_llm_package():
             if "llm" not in rel.parts:
                 offenders.append(str(rel))
     assert offenders == []
+
+
+def test_dotenv_does_not_override_the_real_environment(tmp_path, monkeypatch):
+    """A .env file fills gaps; it never overrides what is already set."""
+    (tmp_path / ".env").write_text(
+        "JAM_LLM_PROVIDER=anthropic\nJAM_LIVE_LLM=1\nANTHROPIC_API_KEY=sk-from-file\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("JAM_LLM_PROVIDER", "fake")
+    monkeypatch.setenv("JAM_LIVE_LLM", "0")
+    settings = LLMSettings.load(tmp_path)
+    assert settings.provider == "fake"
+    assert settings.live is False
